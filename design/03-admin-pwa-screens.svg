@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 900" width="1320" height="900" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">
+  <rect x="0" y="0" width="1320" height="900" fill="#F8ECE4"/>
+  <text x="40" y="42" fill="#331B24" font-size="20" font-weight="800" letter-spacing="-0.5">Fitri Olshop — Panel Admin PWA (Android &amp; iOS)</text>
+
+  <!-- SCREEN 1: LOGIN ADMIN -->
+  <g id="admin-login" transform="translate(40, 68)">
+    <rect x="0" y="0" width="380" height="790" rx="34" fill="#FFF7F2" stroke="#E8B8C7" stroke-width="3"/>
+    <rect x="0" y="0" width="380" height="220" rx="34" fill="#E5638A"/>
+    <rect x="0" y="180" width="380" height="40" fill="#E5638A"/>
+    <rect x="150" y="64" width="80" height="80" rx="24" fill="#FFF7F2"/>
+    <text x="190" y="114" text-anchor="middle" fill="#C9486F" font-size="30" font-weight="800">FT</text>
+    <text x="190" y="184" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">Panel Admin PWA</text>
+
+    <g transform="translate(32, 268)">
+      <text x="0" y="0" fill="#331B24" font-size="22" font-weight="800">Masuk Pengelola</text>
+      <text x="0" y="24" fill="#6B4A55" font-size="13">Akun terenkripsi (bcryptjs + cookie aman)</text>
+
+      <text x="0" y="72" fill="#331B24" font-size="13" font-weight="700">Username / Email</text>
+      <rect x="0" y="84" width="316" height="48" rx="14" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="2"/>
+      <text x="18" y="114" fill="#6B4A55" font-size="13">admin@fitriolshop.id</text>
+
+      <text x="0" y="164" fill="#331B24" font-size="13" font-weight="700">Password</text>
+      <rect x="0" y="176" width="316" height="48" rx="14" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="2"/>
+      <text x="18" y="206" fill="#6B4A55" font-size="14">••••••••••••</text>
+
+      <rect x="0" y="256" width="316" height="52" rx="26" fill="#E5638A"/>
+      <text x="158" y="288" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">Masuk ke Dashboard</text>
+
+      <rect x="0" y="348" width="316" height="90" rx="16" fill="#FADDE5"/>
+      <text x="18" y="378" fill="#C9486F" font-size="12" font-weight="800">INSTALLABLE PWA</text>
+      <text x="18" y="400" fill="#331B24" font-size="12">Android: Install App di Chrome</text>
+      <text x="18" y="420" fill="#331B24" font-size="12">iOS: Share → Add to Home Screen</text>
+    </g>
+  </g>
+
+  <!-- SCREEN 2: DASHBOARD & AREA KATEGORI -->
+  <g id="admin-dashboard" transform="translate(460, 68)">
+    <rect x="0" y="0" width="400" height="790" rx="34" fill="#FFF7F2" stroke="#E8B8C7" stroke-width="3"/>
+    <text x="24" y="46" fill="#331B24" font-size="22" font-weight="800">Halo, Fitri</text>
+    <rect x="244" y="22" width="132" height="36" rx="18" fill="#E5638A"/>
+    <text x="310" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">+ Tambah Produk</text>
+
+    <!-- Period Tabs -->
+    <g transform="translate(24, 72)" font-size="11" font-weight="700">
+      <rect x="0" y="0" width="76" height="30" rx="15" fill="#E5638A"/>
+      <text x="38" y="19" text-anchor="middle" fill="#FFFFFF">Harian</text>
+      <rect x="84" y="0" width="84" height="30" rx="15" fill="#FADDE5"/>
+      <text x="126" y="19" text-anchor="middle" fill="#331B24">Mingguan</text>
+      <rect x="176" y="0" width="84" height="30" rx="15" fill="#FADDE5"/>
+      <text x="218" y="19" text-anchor="middle" fill="#331B24">Bulanan</text>
+      <rect x="268" y="0" width="84" height="30" rx="15" fill="#FADDE5"/>
+      <text x="310" y="19" text-anchor="middle" fill="#331B24">Tahunan</text>
+    </g>
+
+    <!-- KPI Cards -->
+    <g transform="translate(24, 118)">
+      <rect x="0" y="0" width="168" height="84" rx="18" fill="#E5638A"/>
+      <text x="16" y="30" fill="#FADDE5" font-size="11" font-weight="700">UNTUNG BERSIH</text>
+      <text x="16" y="62" fill="#FFFFFF" font-size="22" font-weight="800">Rp 420.000</text>
+
+      <rect x="184" y="0" width="168" height="84" rx="18" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="1.5"/>
+      <text x="200" y="30" fill="#6B4A55" font-size="11" font-weight="700">OMZET / MODAL</text>
+      <text x="200" y="60" fill="#331B24" font-size="18" font-weight="800">850k / 430k</text>
+    </g>
+
+    <!-- Search Nomor / Kode -->
+    <rect x="24" y="220" width="352" height="42" rx="12" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="1.5"/>
+    <text x="40" y="246" fill="#6B4A55" font-size="12">Cari cepat nomor (01) atau kode (FTJ-001)...</text>
+
+    <!-- Structured Category Areas -->
+    <text x="24" y="294" fill="#C9486F" font-size="12" font-weight="800" letter-spacing="0.8">AREA RAJUT (12 BARANG)</text>
+    <g transform="translate(24, 308)">
+      <rect x="0" y="0" width="352" height="78" rx="16" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="1.5"/>
+      <rect x="12" y="14" width="50" height="50" rx="12" fill="#FADDE5"/>
+      <text x="37" y="45" text-anchor="middle" fill="#C9486F" font-size="15" font-weight="800">01</text>
+      <text x="74" y="34" fill="#331B24" font-size="14" font-weight="700">Rajut Cream · FTR-001</text>
+      <text x="74" y="56" fill="#6B4A55" font-size="12">Jual: 65k · Modal: 30k</text>
+      <rect x="260" y="22" width="76" height="34" rx="17" fill="#E5638A"/>
+      <text x="298" y="43" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Terjual</text>
+    </g>
+
+    <text x="24" y="418" fill="#C9486F" font-size="12" font-weight="800" letter-spacing="0.8">AREA JEANS (8 BARANG)</text>
+    <g transform="translate(24, 432)">
+      <rect x="0" y="0" width="352" height="78" rx="16" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="1.5"/>
+      <rect x="12" y="14" width="50" height="50" rx="12" fill="#F5C7D4"/>
+      <text x="37" y="45" text-anchor="middle" fill="#331B24" font-size="15" font-weight="800">03</text>
+      <text x="74" y="34" fill="#331B24" font-size="14" font-weight="700">Jeans Wide · FTJ-001</text>
+      <text x="74" y="56" fill="#6B4A55" font-size="12">Jual: 85k · Modal: 45k</text>
+      <rect x="260" y="22" width="76" height="34" rx="17" fill="#E5638A"/>
+      <text x="298" y="43" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Terjual</text>
+    </g>
+
+    <text x="24" y="542" fill="#C9486F" font-size="12" font-weight="800" letter-spacing="0.8">AREA KEMEJA &amp; KAOS (15 BARANG)</text>
+    <g transform="translate(24, 556)">
+      <rect x="0" y="0" width="352" height="78" rx="16" fill="#FFFFFF" stroke="#E8B8C7" stroke-width="1.5"/>
+      <rect x="12" y="14" width="50" height="50" rx="12" fill="#F8ECE4"/>
+      <text x="37" y="45" text-anchor="middle" fill="#331B24" font-size="15" font-weight="800">02</text>
+      <text x="74" y="34" fill="#331B24" font-size="14" font-weight="700">Kemeja Floral · FTK-004</text>
+      <text x="74" y="56" fill="#6B4A55" font-size="12">Jual: 55k · Modal: 25k</text>
+      <rect x="260" y="22" width="76" height="34" rx="17" fill="#E5638A"/>
+      <text x="298" y="43" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Terjual</text>
+    </g>
+
+    <!-- Bottom Nav Bar PWA -->
+    <rect x="16" y="708" width="368" height="64" rx="22" fill="#331B24"/>
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <text x="64" y="745" fill="#FADDE5">Beranda</text>
+      <text x="150" y="745" fill="#FFFFFF">Produk</text>
+      <text x="236" y="745" fill="#FFFFFF">Laporan</text>
+      <text x="322" y="745" fill="#FFFFFF">Pengaturan</text>
+    </g>
+  </g>
+
+  <!-- SCREEN 3: KONFIRMASI TANDAI TERJUAL -->
+  <g id="admin-sold-modal" transform="translate(900, 68)">
+    <rect x="0" y="0" width="380" height="790" rx="34" fill="#FFF7F2" stroke="#E8B8C7" stroke-width="3"/>
+    <text x="24" y="48" fill="#C9486F" font-size="13" font-weight="800" letter-spacing="0.8">ALUR TANDAI TERJUAL</text>
+    <text x="24" y="76" fill="#331B24" font-size="22" font-weight="800">Konfirmasi Harga Deal</text>
+
+    <!-- Modal Card -->
+    <rect x="24" y="106" width="332" height="440" rx="24" fill="#FFFFFF" stroke="#E5638A" stroke-width="2.5"/>
+    <rect x="44" y="128" width="292" height="68" rx="14" fill="#FADDE5"/>
+    <text x="60" y="156" fill="#C9486F" font-size="12" font-weight="800">ETALASE #03 · KODE FTJ-001</text>
+    <text x="60" y="180" fill="#331B24" font-size="15" font-weight="700">Celana Jeans Wide Vintage</text>
+
+    <text x="44" y="232" fill="#331B24" font-size="13" font-weight="700">Harga Awal: Rp 85.000 (Modal: Rp 45.000)</text>
+    <text x="44" y="268" fill="#331B24" font-size="13" font-weight="700">Dijual dengan harga berapa? (Hasil Nego)</text>
+    <rect x="44" y="282" width="292" height="50" rx="14" fill="#FFF7F2" stroke="#E5638A" stroke-width="2"/>
+    <text x="62" y="313" fill="#C9486F" font-size="18" font-weight="800">Rp 80.000</text>
+
+    <rect x="44" y="352" width="292" height="46" rx="12" fill="#F8ECE4"/>
+    <text x="60" y="380" fill="#331B24" font-size="13" font-weight="700">Estimasi Untung Bersih: +Rp 35.000</text>
+
+    <rect x="44" y="418" width="292" height="48" rx="24" fill="#E5638A"/>
+    <text x="190" y="447" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Simpan &amp; Hapus dari Katalog</text>
+
+    <rect x="44" y="478" width="292" height="42" rx="21" fill="#F8ECE4"/>
+    <text x="190" y="504" text-anchor="middle" fill="#6B4A55" font-size="13" font-weight="700">Hapus Permanen (Batal / Salah Input)</text>
+
+    <!-- Recycle Note -->
+    <rect x="24" y="576" width="332" height="106" rx="18" fill="#FADDE5"/>
+    <text x="44" y="606" fill="#C9486F" font-size="12" font-weight="800">CATATAN OTOMATIS SISTEM</text>
+    <text x="44" y="630" fill="#331B24" font-size="12">• Produk langsung hilang dari katalog publik.</text>
+    <text x="44" y="650" fill="#331B24" font-size="12">• Kode FTJ-001 bebas dipakai barang baru.</text>
+    <text x="44" y="670" fill="#331B24" font-size="12">• Transaksi masuk laporan harian–tahunan.</text>
+  </g>
+</svg>
