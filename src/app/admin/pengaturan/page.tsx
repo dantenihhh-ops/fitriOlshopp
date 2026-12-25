@@ -44,8 +44,8 @@ export default function AdminPengaturanPage() {
     e.target.value = "";
   };
 
-  const handleLogout = () => {
-    logoutAdmin();
+  const handleLogout = async () => {
+    await logoutAdmin();
     router.replace("/admin");
   };
 

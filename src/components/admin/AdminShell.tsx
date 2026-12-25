@@ -35,8 +35,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return null;
   }
 
-  const handleLogout = () => {
-    logoutAdmin();
+  const handleLogout = async () => {
+    await logoutAdmin();
     router.replace("/admin");
   };
 

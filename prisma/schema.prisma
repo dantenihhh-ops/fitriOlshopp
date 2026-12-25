@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  etalaseNumber String
+  code          String   @unique
+  category      String
+  name          String
+  price         Int
+  costPrice     Int      @default(0)
+  size          String?
+  weightRange   String?
+  heightRange   String?
+  brand         String?
+  description   String?
+  photos        String[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([category])
+  @@index([etalaseNumber])
+}
+
+model SaleRecord {
+  id            String   @id @default(cuid())
+  code          String
+  etalaseNumber String
+  name          String
+  category      String
+  listedPrice   Int
+  soldPrice     Int
+  costPrice     Int
+  profit        Int
+  note          String?
+  soldAt        DateTime @default(now())
+
+  @@index([soldAt])
+}
+
+model ExpenseRecord {
+  id        String   @id @default(cuid())
+  title     String
+  amount    Int
+  date      String
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  label     String
+  imageUrl  String?
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model StoreSettings {
+  id               String   @id @default("default")
+  whatsapp         String   @default("081234567890")
+  address          String   @default("Area Sekitaran Daerah Wono")
+  mapsUrl          String   @default("https://maps.google.com/?q=Wono")
+  aboutText        String   @default("Fitri Olshop menyediakan kemeja, kaos, rajut, cardigan, dan celana jeans siap pakai. Setiap barang hanya tersedia satu pcs, bisa dinegosiasikan langsung bersama admin melalui WhatsApp atau dilihat langsung di lokasi.")
+  jastipText       String   @default("Titipkan baju preloved kamu di Fitri Olshop dan kami bantu pasarkan hingga terjual.")
+  showTestimonials Boolean  @default(true)
+  rating           String   @default("5.0 / 5.0")
+  updatedAt        DateTime @updatedAt
+}

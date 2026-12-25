@@ -9,9 +9,10 @@ import { useStore } from "@/context/StoreContext";
 export default function AdminLoginPage() {
   const router = useRouter();
   const { isAdminLoggedIn, loginAdmin } = useStore();
-  const [username, setUsername] = useState("admin@fitriolshop.id");
-  const [password, setPassword] = useState("admin123");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (isAdminLoggedIn) {
@@ -19,14 +20,24 @@ export default function AdminLoginPage() {
     }
   }, [isAdminLoggedIn, router]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    const ok = loginAdmin(username, password);
-    if (ok) {
-      router.push("/admin/dashboard");
-    } else {
-      setError("Masukkan email/username dan password minimal 4 karakter.");
+    if (!username.trim() || !password) {
+      setError("Masukkan username dan password.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const ok = await loginAdmin(username, password);
+      if (ok) {
+        router.push("/admin/dashboard");
+      } else {
+        setError("Username atau password salah.");
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -51,30 +62,46 @@ export default function AdminLoginPage() {
           </h1>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-7">
+        <form onSubmit={handleSubmit} autoComplete="off" className="p-7">
           <h2 className="text-[24px] font-bold text-[#2F1922]">Masuk</h2>
 
           <div className="mt-5">
-            <label className="block text-[13px] font-bold text-[#2F1922]">
+            <label
+              htmlFor="admin-username"
+              className="block text-[13px] font-bold text-[#2F1922]"
+            >
               Email / Username
             </label>
             <input
+              id="admin-username"
+              name="username"
               type="text"
+              autoComplete="username"
+              required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="mt-1.5 h-[48px] w-full rounded-[14px] border-2 border-[#F0CDD7] bg-white px-4 text-[14px] text-[#2F1922] focus:border-[#E5638A] focus:outline-none"
+              placeholder="Masukkan username admin"
+              className="mt-1.5 h-[48px] w-full rounded-[14px] border-2 border-[#F0CDD7] bg-white px-4 text-[14px] text-[#2F1922] placeholder:text-[#73535F]/70 focus:border-[#E5638A] focus:outline-none"
             />
           </div>
 
           <div className="mt-4">
-            <label className="block text-[13px] font-bold text-[#2F1922]">
+            <label
+              htmlFor="admin-password"
+              className="block text-[13px] font-bold text-[#2F1922]"
+            >
               Password
             </label>
             <input
+              id="admin-password"
+              name="password"
               type="password"
+              autoComplete="current-password"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 h-[48px] w-full rounded-[14px] border-2 border-[#F0CDD7] bg-white px-4 text-[14px] text-[#2F1922] focus:border-[#E5638A] focus:outline-none"
+              placeholder="Masukkan password"
+              className="mt-1.5 h-[48px] w-full rounded-[14px] border-2 border-[#F0CDD7] bg-white px-4 text-[14px] text-[#2F1922] placeholder:text-[#73535F]/70 focus:border-[#E5638A] focus:outline-none"
             />
           </div>
 
@@ -84,9 +111,10 @@ export default function AdminLoginPage() {
 
           <button
             type="submit"
-            className="mt-6 h-[50px] w-full cursor-pointer rounded-full bg-[#E5638A] text-[15px] font-bold text-white transition-colors hover:bg-[#C9486F]"
+            disabled={submitting}
+            className="mt-6 h-[50px] w-full cursor-pointer rounded-full bg-[#E5638A] text-[15px] font-bold text-white transition-colors hover:bg-[#C9486F] disabled:opacity-50"
           >
-            Masuk
+            {submitting ? "Memeriksa..." : "Masuk"}
           </button>
 
           <Link

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   INITIAL_EXPENSES,
   INITIAL_PRODUCTS,
@@ -16,7 +16,6 @@ import {
   StoreSettings,
   Testimonial,
 } from "@/lib/types";
-import { generateNextProductCode } from "@/lib/utils";
 
 interface NewProductInput {
   etalaseNumber: string;
@@ -39,9 +38,9 @@ interface StoreContextValue {
   testimonials: Testimonial[];
   settings: StoreSettings;
   isAdminLoggedIn: boolean;
-  loginAdmin: (username: string, password: string) => boolean;
-  logoutAdmin: () => void;
-  addProduct: (input: NewProductInput) => Product;
+  loginAdmin: (username: string, password: string) => Promise<boolean>;
+  logoutAdmin: () => Promise<void>;
+  addProduct: (input: NewProductInput) => void;
   updateProduct: (id: string, input: Partial<NewProductInput>) => void;
   deleteProduct: (id: string) => void;
   markProductSold: (id: string, soldPrice: number, note?: string) => void;
@@ -55,8 +54,6 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
-const STORAGE_KEY = "fitri-olshop-state-v2";
-
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [sales, setSales] = useState<SaleRecord[]>(INITIAL_SALES);
@@ -65,182 +62,241 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     useState<Testimonial[]>(INITIAL_TESTIMONIALS);
   const [settings, setSettings] = useState<StoreSettings>(INITIAL_SETTINGS);
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
 
-  useEffect(() => {
+  const loadPublicData = useCallback(async () => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.products)) setProducts(parsed.products);
-        if (Array.isArray(parsed.sales)) setSales(parsed.sales);
-        if (Array.isArray(parsed.expenses)) setExpenses(parsed.expenses);
-        if (Array.isArray(parsed.testimonials))
-          setTestimonials(parsed.testimonials);
-        if (parsed.settings) setSettings(parsed.settings);
-        if (typeof parsed.isAdminLoggedIn === "boolean")
-          setIsAdminLoggedIn(parsed.isAdminLoggedIn);
+      const res = await fetch("/api/public/store", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.products)) setProducts(data.products);
+      if (Array.isArray(data.testimonials)) setTestimonials(data.testimonials);
+      if (data.settings) setSettings(data.settings);
+    } catch {
+      // Keep default empty state + About text when database is not configured yet
+    }
+  }, []);
+
+  const loadAdminData = useCallback(async () => {
+    try {
+      const [pRes, sRes, eRes, tRes, stRes] = await Promise.all([
+        fetch("/api/admin/products", { cache: "no-store" }),
+        fetch("/api/admin/sales", { cache: "no-store" }),
+        fetch("/api/admin/expenses", { cache: "no-store" }),
+        fetch("/api/admin/testimonials", { cache: "no-store" }),
+        fetch("/api/admin/settings", { cache: "no-store" }),
+      ]);
+      if (pRes.ok) {
+        const d = await pRes.json();
+        if (Array.isArray(d.products)) setProducts(d.products);
+      }
+      if (sRes.ok) {
+        const d = await sRes.json();
+        if (Array.isArray(d.sales)) setSales(d.sales);
+      }
+      if (eRes.ok) {
+        const d = await eRes.json();
+        if (Array.isArray(d.expenses)) setExpenses(d.expenses);
+      }
+      if (tRes.ok) {
+        const d = await tRes.json();
+        if (Array.isArray(d.testimonials)) setTestimonials(d.testimonials);
+      }
+      if (stRes.ok) {
+        const d = await stRes.json();
+        if (d.settings) setSettings(d.settings);
       }
     } catch {
-      // Ignore corrupt localStorage
+      // Ignore fetch errors
     }
-    setHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
-          products,
-          sales,
-          expenses,
-          testimonials,
-          settings,
-          isAdminLoggedIn,
-        })
-      );
-    } catch {
-      // Ignore quota errors in prototype mode
-    }
-  }, [
-    hydrated,
-    products,
-    sales,
-    expenses,
-    testimonials,
-    settings,
-    isAdminLoggedIn,
-  ]);
+    void (async () => {
+      await loadPublicData();
+      try {
+        const authRes = await fetch("/api/auth/me", { cache: "no-store" });
+        if (authRes.ok) {
+          setIsAdminLoggedIn(true);
+          await loadAdminData();
+        }
+      } catch {
+        setIsAdminLoggedIn(false);
+      }
+    })();
+  }, [loadPublicData, loadAdminData]);
 
-  const loginAdmin = (username: string, password: string) => {
-    if (username.trim().length > 0 && password.trim().length >= 4) {
+  const loginAdmin = async (
+    username: string,
+    password: string
+  ): Promise<boolean> => {
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (!res.ok) return false;
       setIsAdminLoggedIn(true);
+      await loadAdminData();
       return true;
+    } catch {
+      return false;
     }
-    return false;
   };
 
-  const logoutAdmin = () => setIsAdminLoggedIn(false);
+  const logoutAdmin = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      setIsAdminLoggedIn(false);
+      setSales([]);
+      setExpenses([]);
+      await loadPublicData();
+    }
+  };
 
-  const addProduct = (input: NewProductInput): Product => {
-    const code = generateNextProductCode(input.category, products);
-    const created: Product = {
-      id: `prod-${Date.now()}`,
-      etalaseNumber: input.etalaseNumber.trim().padStart(2, "0"),
-      code,
-      category: input.category,
-      name: input.name.trim() || `${input.category} Pilihan`,
-      price: input.price,
-      costPrice: input.costPrice,
-      size: input.size?.trim() || undefined,
-      weightRange: input.weightRange?.trim() || undefined,
-      heightRange: input.heightRange?.trim() || undefined,
-      brand: input.brand?.trim() || undefined,
-      description: input.description?.trim() || undefined,
-      photos: input.photos.slice(0, 4),
-      createdAt: new Date().toISOString(),
-    };
-    setProducts((prev) => [created, ...prev]);
-    return created;
+  const addProduct = (input: NewProductInput) => {
+    void (async () => {
+      const res = await fetch("/api/admin/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.product) setProducts((prev) => [data.product, ...prev]);
+      }
+    })();
   };
 
   const updateProduct = (id: string, input: Partial<NewProductInput>) => {
-    setProducts((prev) =>
-      prev.map((p) => {
-        if (p.id !== id) return p;
-        // NOTE: product code stays locked unless category changes? Even safer:
-        // keep code locked so admin can never manually override it.
-        return {
-          ...p,
-          etalaseNumber: input.etalaseNumber
-            ? input.etalaseNumber.trim().padStart(2, "0")
-            : p.etalaseNumber,
-          name: input.name ?? p.name,
-          price: input.price ?? p.price,
-          costPrice: input.costPrice ?? p.costPrice,
-          size: input.size !== undefined ? input.size.trim() || undefined : p.size,
-          weightRange:
-            input.weightRange !== undefined
-              ? input.weightRange.trim() || undefined
-              : p.weightRange,
-          heightRange:
-            input.heightRange !== undefined
-              ? input.heightRange.trim() || undefined
-              : p.heightRange,
-          brand:
-            input.brand !== undefined ? input.brand.trim() || undefined : p.brand,
-          description:
-            input.description !== undefined
-              ? input.description.trim() || undefined
-              : p.description,
-          photos: input.photos ? input.photos.slice(0, 4) : p.photos,
-        };
-      })
-    );
+    void (async () => {
+      const res = await fetch(`/api/admin/products/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.product) {
+          setProducts((prev) =>
+            prev.map((p) => (p.id === id ? data.product : p))
+          );
+        }
+      }
+    })();
   };
 
   const deleteProduct = (id: string) => {
-    setProducts((prev) => prev.filter((p) => p.id !== id));
+    void (async () => {
+      const res = await fetch(`/api/admin/products/${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setProducts((prev) => prev.filter((p) => p.id !== id));
+      }
+    })();
   };
 
   const markProductSold = (id: string, soldPrice: number, note?: string) => {
-    const target = products.find((p) => p.id === id);
-    if (!target) return;
-
-    const record: SaleRecord = {
-      id: `sale-${Date.now()}`,
-      code: target.code,
-      etalaseNumber: target.etalaseNumber,
-      name: target.name,
-      category: target.category,
-      listedPrice: target.price,
-      soldPrice,
-      costPrice: target.costPrice,
-      profit: soldPrice - target.costPrice,
-      soldAt: new Date().toISOString(),
-      note: note?.trim() || undefined,
-    };
-
-    // Remove from public catalog (frees product code for reuse!)
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-    setSales((prev) => [record, ...prev]);
+    void (async () => {
+      const res = await fetch(`/api/admin/products/${id}/sold`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ soldPrice, note }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setProducts((prev) => prev.filter((p) => p.id !== id));
+        if (data.sale) setSales((prev) => [data.sale, ...prev]);
+      }
+    })();
   };
 
   const addExpense = (title: string, amount: number, date?: string) => {
-    const record: ExpenseRecord = {
-      id: `exp-${Date.now()}`,
-      title: title.trim(),
-      amount,
-      date: date || new Date().toISOString().slice(0, 10),
-    };
-    setExpenses((prev) => [record, ...prev]);
+    void (async () => {
+      const res = await fetch("/api/admin/expenses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, amount, date }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.expense) setExpenses((prev) => [data.expense, ...prev]);
+      }
+    })();
   };
 
   const deleteExpense = (id: string) => {
-    setExpenses((prev) => prev.filter((e) => e.id !== id));
+    void (async () => {
+      const res = await fetch(`/api/admin/expenses/${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setExpenses((prev) => prev.filter((e) => e.id !== id));
+      }
+    })();
   };
 
   const updateSettings = (next: Partial<StoreSettings>) => {
-    setSettings((prev) => ({ ...prev, ...next }));
+    void (async () => {
+      const res = await fetch("/api/admin/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(next),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.settings) setSettings(data.settings);
+      }
+    })();
   };
 
   const toggleTestimonial = (id: string) => {
-    setTestimonials((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, visible: !t.visible } : t))
-    );
+    const current = testimonials.find((t) => t.id === id);
+    if (!current) return;
+    void (async () => {
+      const res = await fetch(`/api/admin/testimonials/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visible: !current.visible }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.testimonial) {
+          setTestimonials((prev) =>
+            prev.map((t) => (t.id === id ? data.testimonial : t))
+          );
+        }
+      }
+    })();
   };
 
   const addTestimonial = (label: string, imageUrl?: string) => {
-    setTestimonials((prev) => [
-      ...prev,
-      { id: `testi-${Date.now()}`, label, imageUrl, visible: true },
-    ]);
+    void (async () => {
+      const res = await fetch("/api/admin/testimonials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label, imageUrl, visible: true }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.testimonial) {
+          setTestimonials((prev) => [data.testimonial, ...prev]);
+        }
+      }
+    })();
   };
 
   const deleteTestimonial = (id: string) => {
-    setTestimonials((prev) => prev.filter((t) => t.id !== id));
+    void (async () => {
+      const res = await fetch(`/api/admin/testimonials/${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setTestimonials((prev) => prev.filter((t) => t.id !== id));
+      }
+    })();
   };
 
   return (
