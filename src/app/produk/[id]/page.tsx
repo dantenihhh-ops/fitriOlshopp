@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, Copy, MessageCircle, X, ZoomIn } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 import { buildProductWhatsAppUrl, formatRupiah } from "@/lib/utils";
 
@@ -16,6 +16,11 @@ export default function ProductDetailPage() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   if (!product) {
     return (
@@ -40,7 +45,7 @@ export default function ProductDetailPage() {
   const waUrl = buildProductWhatsAppUrl(
     settings.whatsapp,
     product,
-    typeof window !== "undefined" ? window.location.origin : ""
+    origin
   );
 
   const handleCopyLink = async () => {

@@ -13,7 +13,7 @@ import {
   Store,
   Truck,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 import { CATEGORY_COVERS } from "@/lib/mock-data";
 import { ProductCategory } from "@/lib/types";
@@ -44,6 +44,11 @@ export default function HomePage() {
     "Semua" | ProductCategory
   >("Semua");
   const [sortMode, setSortMode] = useState<SortMode>("terbaru");
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -398,7 +403,7 @@ export default function HomePage() {
                 const waUrl = buildProductWhatsAppUrl(
                   settings.whatsapp,
                   product,
-                  typeof window !== "undefined" ? window.location.origin : ""
+                  origin
                 );
                 return (
                   <motion.article
