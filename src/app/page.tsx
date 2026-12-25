@@ -6,7 +6,6 @@ import {
   ArrowRight,
   MapPin,
   MessageCircle,
-  Package,
   Search,
   SlidersHorizontal,
   Star,
@@ -167,12 +166,7 @@ export default function HomePage() {
           className="mt-7 grid grid-cols-1 gap-10 rounded-[32px] border border-[#F0CDD7] bg-[#FADDE5] p-8 md:p-12 lg:grid-cols-12 lg:items-center lg:p-14"
         >
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-extrabold tracking-[0.1em] text-[#C9486F]">
-              <Package className="h-3.5 w-3.5" />
-              <span>THRIFT PILIHAN · WONO</span>
-            </span>
-
-            <h1 className="mt-6 text-[42px] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#2F1922] md:text-[56px]">
+            <h1 className="text-[42px] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#2F1922] md:text-[56px]">
               Gaya thrift pilihan,
               <br />
               <span className="font-editorial font-bold italic text-[#C9486F]">
@@ -181,8 +175,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-[490px] text-[16px] leading-[1.65] text-[#73535F]">
-              Koleksi kemeja, kaos, rajut, cardigan, dan celana jeans siap pakai
-              — satu barang satu kesempatan, bisa dinegosiasikan langsung
+              Koleksi kemeja, kaos, rajut, cardigan, dan celana jeans siap
+              pakai. Satu barang satu kesempatan, bisa dinegosiasikan langsung
               bersama admin.
             </p>
 

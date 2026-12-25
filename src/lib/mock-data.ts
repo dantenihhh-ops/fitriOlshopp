@@ -191,7 +191,7 @@ export const INITIAL_SETTINGS: StoreSettings = {
   address: "Area Sekitaran Daerah Wono",
   mapsUrl: "https://maps.google.com/?q=Wono",
   aboutText:
-    "Fitri Olshop menyediakan kemeja, kaos, rajut, cardigan, dan celana jeans siap pakai. Setiap barang hanya tersedia satu pcs — bisa dinegosiasikan langsung bersama admin melalui WhatsApp atau dilihat langsung di lokasi.",
+    "Fitri Olshop menyediakan kemeja, kaos, rajut, cardigan, dan celana jeans siap pakai. Setiap barang hanya tersedia satu pcs, bisa dinegosiasikan langsung bersama admin melalui WhatsApp atau dilihat langsung di lokasi.",
   jastipText:
     "Titipkan baju preloved kamu di Fitri Olshop dan kami bantu pasarkan hingga terjual.",
   showTestimonials: true,
