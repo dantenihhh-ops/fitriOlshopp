@@ -1,0 +1,17 @@
+{
+  "name": "Fitri Olshop Admin",
+  "short_name": "Fitri Olshop",
+  "description": "Panel manajemen penjualan pakaian thrift Fitri Olshop",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#FFF7F2",
+  "theme_color": "#E5638A",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
