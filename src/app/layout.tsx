@@ -19,7 +19,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Fitri Olshop — Pakaian Thrift Pilihan",
+  title: "Fitri Olshop | Pakaian Thrift Pilihan",
   description:
     "Kemeja, kaos, rajut, cardigan, dan celana jeans thrift pilihan. Area sekitaran Daerah Wono.",
   manifest: "/manifest.json",
