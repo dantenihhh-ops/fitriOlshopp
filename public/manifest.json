@@ -9,7 +9,7 @@
   "icons": [
     {
       "src": "/logo.png",
-      "sizes": "2000x1900",
+      "sizes": "512x486",
       "type": "image/png",
       "purpose": "any"
     }
