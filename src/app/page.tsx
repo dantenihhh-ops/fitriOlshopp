@@ -43,6 +43,9 @@ export default function HomePage() {
     "Semua" | ProductCategory
   >("Semua");
   const [sortMode, setSortMode] = useState<SortMode>("terbaru");
+  const [activeNav, setActiveNav] = useState<
+    "katalog" | "kategori" | "info" | "jastip" | "testimoni"
+  >("katalog");
   const [origin, setOrigin] = useState("");
 
   useEffect(() => {
@@ -91,8 +94,25 @@ export default function HomePage() {
 
   const scrollToCatalog = (cat?: "Semua" | ProductCategory) => {
     if (cat) setActiveCategory(cat);
+    setActiveNav("katalog");
     document.getElementById("katalog")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const scrollToSection = (
+    id: "katalog" | "kategori" | "info" | "jastip" | "testimoni"
+  ) => {
+    setActiveNav(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const navClass = (
+    id: "katalog" | "kategori" | "info" | "jastip" | "testimoni"
+  ) =>
+    `cursor-pointer pb-1 transition-colors ${
+      activeNav === id
+        ? "border-b-2 border-[#E5638A] font-bold text-[#E5638A]"
+        : "border-b-2 border-transparent text-[#2F1922] hover:text-[#C9486F]"
+    }`;
 
   return (
     <div className="min-h-screen bg-[#FFF7F2] text-[#2F1922]">
@@ -112,36 +132,36 @@ export default function HomePage() {
 
           <nav className="hidden items-center gap-8 text-[14px] font-semibold md:flex">
             <button
-              onClick={() => scrollToCatalog()}
-              className="cursor-pointer border-b-2 border-[#E5638A] pb-1 font-bold text-[#E5638A]"
+              onClick={() => scrollToSection("katalog")}
+              className={navClass("katalog")}
             >
               Katalog
             </button>
-            <a
-              href="#kategori"
-              className="text-[#2F1922] transition-colors hover:text-[#C9486F]"
+            <button
+              onClick={() => scrollToSection("kategori")}
+              className={navClass("kategori")}
             >
               Kategori
-            </a>
-            <a
-              href="#info"
-              className="text-[#2F1922] transition-colors hover:text-[#C9486F]"
+            </button>
+            <button
+              onClick={() => scrollToSection("info")}
+              className={navClass("info")}
             >
               Cara Pesan
-            </a>
-            <a
-              href="#jastip"
-              className="text-[#2F1922] transition-colors hover:text-[#C9486F]"
+            </button>
+            <button
+              onClick={() => scrollToSection("jastip")}
+              className={navClass("jastip")}
             >
               Jastip
-            </a>
+            </button>
             {settings.showTestimonials && (
-              <a
-                href="#testimoni"
-                className="text-[#2F1922] transition-colors hover:text-[#C9486F]"
+              <button
+                onClick={() => scrollToSection("testimoni")}
+                className={navClass("testimoni")}
               >
                 Testimoni
-              </a>
+              </button>
             )}
           </nav>
 
@@ -247,7 +267,7 @@ export default function HomePage() {
         {/* 3. Info Strip with Soft Pink Icon Badges */}
         <section
           id="info"
-          className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-7 grid scroll-mt-[104px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {INFO_ITEMS.map(({ icon: Icon, title, desc }) => (
             <div
@@ -266,7 +286,7 @@ export default function HomePage() {
         </section>
 
         {/* 4. Pilih Kategori */}
-        <section id="kategori" className="mt-16">
+        <section id="kategori" className="mt-16 scroll-mt-[104px]">
           <div className="flex items-end justify-between">
             <div>
               <h2 className="text-[28px] font-extrabold text-[#2F1922]">
@@ -319,7 +339,7 @@ export default function HomePage() {
         </section>
 
         {/* 5. Katalog Produk */}
-        <section id="katalog" className="mt-16">
+        <section id="katalog" className="mt-16 scroll-mt-[104px]">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <h2 className="text-[28px] font-extrabold text-[#2F1922]">
               Katalog{" "}
@@ -452,7 +472,7 @@ export default function HomePage() {
         {/* 6. Dual Feature Banners */}
         <section
           id="jastip"
-          className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="mt-16 grid scroll-mt-[104px] grid-cols-1 gap-6 md:grid-cols-2"
         >
           <div className="rounded-[28px] bg-[#E5638A] p-8 md:p-11">
             <p className="text-[11px] font-extrabold tracking-[0.14em] text-[#FADDE5]">
@@ -507,7 +527,7 @@ export default function HomePage() {
 
         {/* 7. Testimoni & Rating */}
         {settings.showTestimonials && visibleTestimonials.length > 0 && (
-          <section id="testimoni" className="mt-16 pb-20">
+          <section id="testimoni" className="mt-16 scroll-mt-[104px] pb-20">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[28px] font-extrabold text-[#2F1922]">
                 Testimoni{" "}
