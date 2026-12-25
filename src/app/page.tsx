@@ -5,12 +5,14 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   MapPin,
+  Menu,
   MessageCircle,
   Search,
   SlidersHorizontal,
   Star,
   Store,
   Truck,
+  X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/context/StoreContext";
@@ -46,6 +48,7 @@ export default function HomePage() {
   const [activeNav, setActiveNav] = useState<
     "katalog" | "kategori" | "info" | "jastip" | "testimoni"
   >("katalog");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [origin, setOrigin] = useState("");
 
   useEffect(() => {
@@ -102,6 +105,7 @@ export default function HomePage() {
     id: "katalog" | "kategori" | "info" | "jastip" | "testimoni"
   ) => {
     setActiveNav(id);
+    setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -118,14 +122,14 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#FFF7F2] text-[#2F1922]">
       {/* 1. Navbar */}
       <header className="sticky top-0 z-30 border-b border-[#F0CDD7] bg-[#FFF7F2]">
-        <div className="flex h-[80px] w-full items-center justify-between px-5 md:px-10 xl:px-14">
-          <Link href="/" className="flex items-center gap-3">
+        <div className="flex h-[72px] w-full items-center justify-between gap-3 px-4 sm:px-6 md:h-[80px] md:px-10 xl:px-14">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
               src="/logo.png"
               alt="Logo Fitri Olshop"
-              className="h-11 w-11 shrink-0 rounded-[12px] object-contain"
+              className="h-9 w-9 shrink-0 rounded-[10px] object-contain sm:h-11 sm:w-11 sm:rounded-[12px]"
             />
-            <span className="font-editorial text-[23px] font-bold italic tracking-[-0.02em] text-[#E5638A]">
+            <span className="truncate font-editorial text-[19px] font-bold italic tracking-[-0.02em] text-[#E5638A] sm:text-[23px]">
               fitri olshop.
             </span>
           </Link>
@@ -165,28 +169,75 @@ export default function HomePage() {
             )}
           </nav>
 
-          <a
-            href={generalWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-[42px] items-center gap-2 rounded-full bg-[#E5638A] px-5 text-[13px] font-bold text-white transition-colors hover:bg-[#C9486F]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Chat WhatsApp</span>
-          </a>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={generalWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[38px] items-center gap-1.5 rounded-full bg-[#E5638A] px-3.5 text-[12px] font-bold text-white transition-colors hover:bg-[#C9486F] sm:h-[42px] sm:gap-2 sm:px-5 sm:text-[13px]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span className="sm:hidden">Chat WA</span>
+              <span className="hidden sm:inline">Chat WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Menu navigasi"
+              className="grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-full border border-[#F0CDD7] bg-white text-[#2F1922] md:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Dropdown Nav */}
+        {mobileMenuOpen && (
+          <nav className="border-t border-[#F0CDD7] bg-[#FFF7F2] px-4 py-3 md:hidden">
+            <div className="flex flex-col gap-1 text-[14px] font-bold">
+              {(
+                [
+                  ["katalog", "Katalog"],
+                  ["kategori", "Kategori"],
+                  ["info", "Cara Pesan"],
+                  ["jastip", "Jastip"],
+                  ...(settings.showTestimonials
+                    ? [["testimoni", "Testimoni"]]
+                    : []),
+                ] as ["katalog" | "kategori" | "info" | "jastip" | "testimoni", string][]
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className={`w-full cursor-pointer rounded-[12px] px-3.5 py-2.5 text-left ${
+                    activeNav === id
+                      ? "bg-[#FADDE5] text-[#C9486F]"
+                      : "text-[#2F1922]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
-      <main className="w-full px-5 md:px-10 xl:px-14">
+      <main className="w-full px-4 sm:px-6 md:px-10 xl:px-14">
         {/* 2. Hero Banner (Warm, Soft, Editorial Pink & Cream) */}
         <motion.section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="mt-7 grid grid-cols-1 gap-10 rounded-[32px] border border-[#F0CDD7] bg-[#FADDE5] p-8 md:p-12 lg:grid-cols-12 lg:items-center lg:p-14"
+          className="mt-5 grid grid-cols-1 gap-8 rounded-[24px] border border-[#F0CDD7] bg-[#FADDE5] p-6 sm:mt-7 sm:rounded-[32px] sm:p-8 md:p-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-14"
         >
           <div className="lg:col-span-6">
-            <h1 className="text-[42px] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#2F1922] md:text-[56px]">
+            <h1 className="text-[32px] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#2F1922] sm:text-[42px] md:text-[56px]">
               Gaya thrift pilihan,
               <br />
               <span className="font-editorial font-bold italic text-[#C9486F]">
@@ -194,55 +245,59 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-[490px] text-[16px] leading-[1.65] text-[#73535F]">
+            <p className="mt-4 max-w-[490px] text-[14px] leading-[1.65] text-[#73535F] sm:mt-5 sm:text-[16px]">
               Koleksi kemeja, kaos, rajut, cardigan, dan celana jeans siap
               pakai. Satu barang satu kesempatan, bisa dinegosiasikan langsung
               bersama admin.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
               <button
                 onClick={() => scrollToCatalog()}
-                className="inline-flex h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#E5638A] px-7 text-[14px] font-bold text-white transition-colors hover:bg-[#C9486F]"
+                className="inline-flex h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#E5638A] px-6 text-[13px] font-bold text-white transition-colors hover:bg-[#C9486F] sm:h-[48px] sm:px-7 sm:text-[14px]"
               >
                 <span>Lihat Katalog</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
               <a
                 href="#jastip"
-                className="inline-flex h-[48px] items-center rounded-full border-2 border-[#E5638A] bg-white px-7 text-[14px] font-bold text-[#C9486F] transition-colors hover:bg-[#FFF7F2]"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("jastip");
+                }}
+                className="inline-flex h-[44px] items-center rounded-full border-2 border-[#E5638A] bg-white px-6 text-[13px] font-bold text-[#C9486F] transition-colors hover:bg-[#FFF7F2] sm:h-[48px] sm:px-7 sm:text-[14px]"
               >
                 Titip Preloved
               </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-12 gap-4 lg:col-span-6">
+          <div className="grid grid-cols-12 gap-3 sm:gap-4 lg:col-span-6">
             <motion.button
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={() => scrollToCatalog("Rajut")}
-              className="relative col-span-7 flex h-[280px] cursor-pointer items-center justify-center rounded-[26px] border-2 border-white bg-[#FFF7F2] p-4 text-center md:h-[360px]"
+              className="relative col-span-7 flex h-[216px] cursor-pointer items-center justify-center rounded-[20px] border-2 border-white bg-[#FFF7F2] p-3 text-center sm:h-[280px] sm:rounded-[26px] md:h-[360px]"
             >
-              <span className="font-editorial text-[18px] italic text-[#73535F]">
+              <span className="font-editorial text-[15px] italic text-[#73535F] sm:text-[18px]">
                 Koleksi Rajut
               </span>
-              <span className="absolute bottom-4 left-4 rounded-full bg-[#E5638A] px-4 py-1.5 text-[12px] font-bold text-white">
+              <span className="absolute bottom-3 left-3 rounded-full bg-[#E5638A] px-3 py-1 text-[11px] font-bold text-white sm:bottom-4 sm:left-4 sm:px-4 sm:py-1.5 sm:text-[12px]">
                 Rajut
               </span>
             </motion.button>
 
-            <div className="col-span-5 flex flex-col gap-4">
+            <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
               <motion.button
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 onClick={() => scrollToCatalog("Jeans")}
-                className="relative flex h-[132px] cursor-pointer items-center justify-center rounded-[24px] bg-[#F5C7D4] md:h-[172px]"
+                className="relative flex h-[102px] cursor-pointer items-center justify-center rounded-[18px] bg-[#F5C7D4] sm:h-[132px] sm:rounded-[24px] md:h-[172px]"
               >
-                <span className="font-editorial text-[16px] italic text-[#2F1922]">
+                <span className="px-2 font-editorial text-[13px] italic text-[#2F1922] sm:text-[16px]">
                   Denim &amp; Jeans
                 </span>
-                <span className="absolute bottom-3 left-3 rounded-full bg-white px-3.5 py-1 text-[11px] font-bold text-[#2F1922]">
+                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#2F1922] sm:bottom-3 sm:left-3 sm:px-3.5 sm:py-1 sm:text-[11px]">
                   Jeans
                 </span>
               </motion.button>
@@ -251,12 +306,12 @@ export default function HomePage() {
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 onClick={() => scrollToCatalog("Kemeja & Kaos")}
-                className="relative flex h-[132px] cursor-pointer items-center justify-center rounded-[24px] border-2 border-[#F0CDD7] bg-white md:h-[172px]"
+                className="relative flex h-[102px] cursor-pointer items-center justify-center rounded-[18px] border-2 border-[#F0CDD7] bg-white sm:h-[132px] sm:rounded-[24px] md:h-[172px]"
               >
-                <span className="font-editorial text-[16px] italic text-[#73535F]">
+                <span className="px-2 font-editorial text-[13px] italic text-[#73535F] sm:text-[16px]">
                   Kemeja &amp; Kaos
                 </span>
-                <span className="absolute bottom-3 left-3 rounded-full bg-[#FADDE5] px-3.5 py-1 text-[11px] font-bold text-[#C9486F]">
+                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#FADDE5] px-2.5 py-0.5 text-[10px] font-bold text-[#C9486F] sm:bottom-3 sm:left-3 sm:px-3.5 sm:py-1 sm:text-[11px]">
                   Kemeja
                 </span>
               </motion.button>
@@ -325,12 +380,12 @@ export default function HomePage() {
                     {cat.name}
                   </span>
                 </div>
-                <div className="flex items-center justify-between px-5 py-4">
-                  <span className="text-[15px] font-bold text-[#2F1922]">
+                <div className="flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-4">
+                  <span className="truncate text-[13px] font-bold text-[#2F1922] sm:text-[15px]">
                     {cat.name}
                   </span>
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-[#E5638A] text-white transition-colors group-hover:bg-[#C9486F]">
-                    <ArrowRight className="h-4 w-4" />
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E5638A] text-white transition-colors group-hover:bg-[#C9486F] sm:h-8 sm:w-8">
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                 </div>
               </motion.button>
@@ -448,15 +503,15 @@ export default function HomePage() {
                       <p className="mt-1 truncate text-[12px] font-medium text-[#73535F]">
                         {getProductSizeSummary(product)}
                       </p>
-                      <div className="mt-4 flex items-center justify-between gap-2">
-                        <span className="text-[16px] font-extrabold text-[#C9486F] md:text-[17px]">
+                      <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                        <span className="text-[15px] font-extrabold text-[#C9486F] sm:text-[16px] md:text-[17px]">
                           {formatRupiah(product.price)}
                         </span>
                         <a
                           href={waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-full bg-[#E5638A] px-4 py-2 text-[12px] font-bold text-white transition-colors hover:bg-[#C9486F]"
+                          className="w-full rounded-full bg-[#E5638A] px-4 py-2 text-center text-[12px] font-bold text-white transition-colors hover:bg-[#C9486F] sm:w-auto"
                         >
                           Pesan
                         </a>
