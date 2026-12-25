@@ -49,6 +49,7 @@ export default function AdminDashboardPage() {
     return {
       omzet,
       modal,
+      exp,
       profit: omzet - modal - exp,
       count: filteredSales.length,
     };
@@ -71,31 +72,36 @@ export default function AdminDashboardPage() {
   return (
     <AdminShell>
       {/* Header */}
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[24px] font-bold text-[#2F1922]">Halo, Fitri</h1>
-          <p className="text-[12px] text-[#73535F]">
+          <h1 className="text-[26px] font-extrabold text-[#2F1922] sm:text-[30px]">
+            Halo,{" "}
+            <span className="font-editorial font-bold italic text-[#E5638A]">
+              Fitri
+            </span>
+          </h1>
+          <p className="text-[13px] text-[#73535F]">
             {products.length} produk aktif di katalog
           </p>
         </div>
         <Link
           href="/admin/produk/baru"
-          className="inline-flex h-[38px] items-center gap-1.5 rounded-full bg-[#E5638A] px-4 text-[12px] font-bold text-white hover:bg-[#C9486F]"
+          className="inline-flex h-[42px] items-center gap-2 rounded-full bg-[#E5638A] px-5 text-[13px] font-bold text-white transition-colors hover:bg-[#C9486F]"
         >
           <Plus className="h-4 w-4" />
-          <span>Tambah</span>
+          <span>Tambah Produk</span>
         </Link>
       </header>
 
       {/* Period Tabs */}
-      <div className="mt-5 grid grid-cols-4 gap-2">
+      <div className="mt-6 flex flex-wrap gap-2">
         {PERIOD_LABELS.map((tab) => {
           const active = period === tab.id;
           return (
             <button
               key={tab.id}
               onClick={() => setPeriod(tab.id)}
-              className={`h-[32px] cursor-pointer rounded-full text-[11px] font-bold transition-colors ${
+              className={`h-[34px] cursor-pointer rounded-full px-5 text-[12px] font-bold transition-colors ${
                 active
                   ? "bg-[#E5638A] text-white"
                   : "bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
@@ -107,61 +113,88 @@ export default function AdminDashboardPage() {
         })}
       </div>
 
-      {/* KPI Cards */}
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-[18px] bg-[#E5638A] p-4">
-          <p className="text-[10px] font-bold tracking-[0.06em] text-[#FADDE5]">
+      {/* Responsive KPI Grid */}
+      <div className="mt-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-4">
+        <div className="rounded-[20px] bg-[#E5638A] p-5">
+          <p className="text-[10px] font-extrabold tracking-[0.08em] text-[#FADDE5]">
             UNTUNG BERSIH
           </p>
-          <p className="mt-1.5 text-[20px] font-bold text-white">
+          <p className="mt-2 text-[22px] font-extrabold text-white">
             {formatCompactRupiah(stats.profit)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#FADDE5]">
+          <p className="mt-1 text-[11px] text-[#FADDE5]">
             {stats.count} pcs terjual
           </p>
         </div>
-        <div className="rounded-[18px] border border-[#F0CDD7] bg-white p-4">
-          <p className="text-[10px] font-bold tracking-[0.06em] text-[#73535F]">
-            OMZET / MODAL
+        <div className="rounded-[20px] border border-[#F0CDD7] bg-white p-5">
+          <p className="text-[10px] font-extrabold tracking-[0.08em] text-[#73535F]">
+            OMZET
           </p>
-          <p className="mt-1.5 text-[16px] font-bold text-[#2F1922]">
+          <p className="mt-2 text-[20px] font-extrabold text-[#2F1922]">
             {formatCompactRupiah(stats.omzet)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#73535F]">
-            Modal {formatCompactRupiah(stats.modal)}
+          <p className="mt-1 text-[11px] text-[#73535F]">Total harga deal</p>
+        </div>
+        <div className="rounded-[20px] border border-[#F0CDD7] bg-white p-5">
+          <p className="text-[10px] font-extrabold tracking-[0.08em] text-[#73535F]">
+            MODAL BARANG
           </p>
+          <p className="mt-2 text-[20px] font-extrabold text-[#2F1922]">
+            {formatCompactRupiah(stats.modal)}
+          </p>
+          <p className="mt-1 text-[11px] text-[#73535F]">
+            Biaya lain {formatCompactRupiah(stats.exp)}
+          </p>
+        </div>
+        <div className="rounded-[20px] border border-[#F0CDD7] bg-[#FADDE5] p-5">
+          <p className="text-[10px] font-extrabold tracking-[0.08em] text-[#C9486F]">
+            PRODUK AKTIF
+          </p>
+          <p className="mt-2 text-[20px] font-extrabold text-[#2F1922]">
+            {products.length} pcs
+          </p>
+          <p className="mt-1 text-[11px] text-[#73535F]">Siap dijual</p>
         </div>
       </div>
 
       {/* Search Nomor / Kode */}
-      <div className="relative mt-5">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#73535F]" />
+      <div className="relative mt-6 max-w-[460px]">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#73535F]" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari nomor atau kode produk..."
-          className="h-[44px] w-full rounded-[12px] border border-[#F0CDD7] bg-white pl-10 pr-4 text-[13px] text-[#2F1922] placeholder:text-[#73535F] focus:border-[#E5638A] focus:outline-none"
+          className="h-[44px] w-full rounded-full border border-[#F0CDD7] bg-white pl-11 pr-4 text-[13px] text-[#2F1922] placeholder:text-[#73535F] focus:border-[#E5638A] focus:outline-none"
         />
       </div>
 
       {/* Structured Area Kategori */}
-      <div className="mt-6 space-y-6">
+      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {CATEGORIES.map((category) => {
           const items = filteredProducts.filter((p) => p.category === category);
           if (items.length === 0) return null;
           return (
-            <section key={category}>
-              <h2 className="text-[11px] font-bold tracking-[0.08em] text-[#C9486F] uppercase">
-                Area {category} ({items.length})
-              </h2>
-              <div className="mt-2.5 space-y-2.5">
+            <section
+              key={category}
+              className="rounded-[22px] border border-[#F0CDD7] bg-white p-5"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="text-[12px] font-extrabold tracking-[0.08em] text-[#C9486F] uppercase">
+                  Area {category}
+                </h2>
+                <span className="rounded-full bg-[#FADDE5] px-2.5 py-0.5 text-[11px] font-bold text-[#C9486F]">
+                  {items.length} pcs
+                </span>
+              </div>
+
+              <div className="mt-3.5 space-y-2.5">
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center gap-3 rounded-[16px] border border-[#F0CDD7] bg-white p-3"
+                    className="flex items-center gap-3 rounded-[16px] border border-[#F0CDD7] bg-[#FFF7F2] p-3"
                   >
-                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-[#FADDE5] text-[15px] font-bold text-[#2F1922]">
+                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-[#FADDE5] text-[15px] font-extrabold text-[#2F1922]">
                       {item.etalaseNumber}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -175,7 +208,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <button
                       onClick={() => setSoldTarget(item)}
-                      className="h-[34px] shrink-0 cursor-pointer rounded-full bg-[#E5638A] px-4 text-[11px] font-bold text-white hover:bg-[#C9486F]"
+                      className="h-[34px] shrink-0 cursor-pointer rounded-full bg-[#E5638A] px-4 text-[11px] font-bold text-white transition-colors hover:bg-[#C9486F]"
                     >
                       Terjual
                     </button>
@@ -185,13 +218,13 @@ export default function AdminDashboardPage() {
             </section>
           );
         })}
-
-        {filteredProducts.length === 0 && (
-          <div className="rounded-[16px] border border-[#F0CDD7] bg-white p-8 text-center text-[13px] text-[#73535F]">
-            Tidak ada produk yang cocok.
-          </div>
-        )}
       </div>
+
+      {filteredProducts.length === 0 && (
+        <div className="mt-6 rounded-[18px] border border-[#F0CDD7] bg-white p-10 text-center text-[13px] font-medium text-[#73535F]">
+          Tidak ada produk yang cocok.
+        </div>
+      )}
 
       <SoldModal
         product={soldTarget}

@@ -32,102 +32,123 @@ export default function AdminProdukPage() {
 
   return (
     <AdminShell>
-      <header className="flex items-center justify-between">
-        <h1 className="text-[24px] font-bold text-[#2F1922]">Produk</h1>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-[26px] font-extrabold text-[#2F1922] sm:text-[30px]">
+            Daftar{" "}
+            <span className="font-editorial font-bold italic text-[#E5638A]">
+              Produk
+            </span>
+          </h1>
+          <p className="text-[13px] text-[#73535F]">
+            {filtered.length} barang ditampilkan
+          </p>
+        </div>
         <Link
           href="/admin/produk/baru"
-          className="inline-flex h-[38px] items-center gap-1.5 rounded-full bg-[#E5638A] px-4 text-[12px] font-bold text-white hover:bg-[#C9486F]"
+          className="inline-flex h-[42px] items-center gap-2 rounded-full bg-[#E5638A] px-5 text-[13px] font-bold text-white transition-colors hover:bg-[#C9486F]"
         >
           <Plus className="h-4 w-4" />
-          <span>Tambah</span>
+          <span>Tambah Produk</span>
         </Link>
       </header>
 
-      <div className="relative mt-4">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#73535F]" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Cari nomor atau kode produk..."
-          className="h-[42px] w-full rounded-[12px] border border-[#F0CDD7] bg-white pl-10 pr-4 text-[13px] text-[#2F1922] placeholder:text-[#73535F] focus:border-[#E5638A] focus:outline-none"
-        />
+      <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="relative md:w-[320px]">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#73535F]" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari nomor atau kode produk..."
+            className="h-[42px] w-full rounded-full border border-[#F0CDD7] bg-white pl-11 pr-4 text-[13px] text-[#2F1922] placeholder:text-[#73535F] focus:border-[#E5638A] focus:outline-none"
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {(["Semua", "Rajut", "Jeans", "Kemeja & Kaos", "Cardigan"] as const).map(
+            (cat) => {
+              const active = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setFilter(cat)}
+                  className={`h-[34px] cursor-pointer rounded-full px-4 text-[12px] font-bold transition-colors ${
+                    active
+                      ? "bg-[#E5638A] text-white"
+                      : "bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            }
+          )}
+        </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {(["Semua", "Rajut", "Jeans", "Kemeja & Kaos", "Cardigan"] as const).map(
-          (cat) => {
-            const active = filter === cat;
-            return (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`h-[32px] cursor-pointer rounded-full px-3.5 text-[11px] font-bold ${
-                  active
-                    ? "bg-[#E5638A] text-white"
-                    : "bg-[#FADDE5] text-[#2F1922]"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          }
-        )}
-      </div>
-
-      <div className="mt-5 space-y-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {filtered.map((item) => (
           <article
             key={item.id}
-            className="rounded-[16px] border border-[#F0CDD7] bg-white p-3.5"
+            className="flex flex-col justify-between rounded-[20px] border border-[#F0CDD7] bg-white p-4"
           >
-            <div className="flex items-start gap-3">
-              <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#FADDE5] text-[16px] font-bold text-[#2F1922]">
-                {item.etalaseNumber}
+            <div className="flex items-start gap-3.5">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-[#FADDE5]">
+                {item.photos[0] ? (
+                  <img
+                    src={item.photos[0]}
+                    alt={item.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : null}
+                <span className="absolute left-1 top-1 rounded-full bg-[#E5638A] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                  {item.etalaseNumber}
+                </span>
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-bold text-[#C9486F]">
+                <p className="text-[11px] font-extrabold text-[#C9486F]">
                   {item.code}
                 </p>
-                <h2 className="truncate text-[14px] font-bold text-[#2F1922]">
+                <h2 className="truncate text-[15px] font-bold text-[#2F1922]">
                   {item.name}
                 </h2>
-                <p className="mt-0.5 text-[12px] text-[#73535F]">
+                <p className="mt-1 text-[12px] text-[#73535F]">
                   Jual {formatCompactRupiah(item.price)} · Modal{" "}
                   {formatCompactRupiah(item.costPrice)}
                 </p>
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-4 grid grid-cols-3 gap-2">
               <Link
                 href={`/admin/produk/baru?edit=${item.id}`}
-                className="flex h-[32px] items-center justify-center rounded-full bg-[#F8ECE4] text-[11px] font-bold text-[#2F1922]"
+                className="flex h-[34px] items-center justify-center rounded-full bg-[#F8ECE4] text-[12px] font-bold text-[#2F1922] hover:bg-[#FADDE5]"
               >
                 Edit
               </Link>
               <button
                 onClick={() => setSoldTarget(item)}
-                className="h-[32px] cursor-pointer rounded-full bg-[#E5638A] text-[11px] font-bold text-white hover:bg-[#C9486F]"
+                className="h-[34px] cursor-pointer rounded-full bg-[#E5638A] text-[12px] font-bold text-white hover:bg-[#C9486F]"
               >
                 Terjual
               </button>
               <button
                 onClick={() => deleteProduct(item.id)}
-                className="h-[32px] cursor-pointer rounded-full bg-[#FADDE5] text-[11px] font-bold text-[#C9486F]"
+                className="h-[34px] cursor-pointer rounded-full bg-[#FADDE5] text-[12px] font-bold text-[#C9486F] hover:bg-[#F5C7D4]"
               >
                 Hapus
               </button>
             </div>
           </article>
         ))}
-
-        {filtered.length === 0 && (
-          <div className="rounded-[16px] border border-[#F0CDD7] bg-white p-8 text-center text-[13px] text-[#73535F]">
-            Belum ada produk pada filter ini.
-          </div>
-        )}
       </div>
+
+      {filtered.length === 0 && (
+        <div className="mt-6 rounded-[18px] border border-[#F0CDD7] bg-white p-10 text-center text-[13px] text-[#73535F]">
+          Belum ada produk pada filter ini.
+        </div>
+      )}
 
       <SoldModal
         product={soldTarget}
