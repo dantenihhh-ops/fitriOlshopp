@@ -13,8 +13,8 @@ export const metadata: Metadata = {
     title: "Fitri Olshop",
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: "/logo.png",
+    apple: "/logo.png",
   },
 };
 

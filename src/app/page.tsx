@@ -71,11 +71,13 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#FFF7F2] text-[#2F1922]">
       {/* 1. Navbar */}
       <header className="sticky top-0 z-30 border-b border-[#F0CDD7] bg-[#FFF7F2]">
-        <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-5 lg:px-0">
+        <div className="flex h-[76px] w-full items-center justify-between px-5 md:px-10 xl:px-14">
           <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-[#E5638A] text-[13px] font-bold text-white">
-              FT
-            </span>
+            <img
+              src="/logo.png"
+              alt="Logo Fitri Olshop"
+              className="h-10 w-10 shrink-0 rounded-[10px] object-contain"
+            />
             <span className="text-[18px] font-bold tracking-[-0.02em] text-[#E5638A]">
               fitri olshop
             </span>
@@ -116,7 +118,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-5 lg:px-0">
+      <main className="w-full px-5 md:px-10 xl:px-14">
         {/* 2. Rounded Pink Hero Banner */}
         <motion.section
           initial={{ opacity: 0, y: 12 }}
@@ -460,12 +462,14 @@ export default function HomePage() {
 
       {/* 8. Footer */}
       <footer className="border-t border-[#F0CDD7] bg-[#FADDE5]">
-        <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-6 px-5 py-10 md:flex-row md:items-center lg:px-0">
+        <div className="flex w-full flex-col justify-between gap-6 px-5 py-10 md:flex-row md:items-center md:px-10 xl:px-14">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-[#E5638A] text-[13px] font-bold text-white">
-                FT
-              </span>
+              <img
+                src="/logo.png"
+                alt="Logo Fitri Olshop"
+                className="h-10 w-10 shrink-0 rounded-[10px] object-contain"
+              />
               <span className="text-[18px] font-bold text-[#C9486F]">
                 fitri olshop
               </span>

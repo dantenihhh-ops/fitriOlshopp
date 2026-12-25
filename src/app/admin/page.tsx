@@ -39,8 +39,12 @@ export default function AdminLoginPage() {
         className="w-full max-w-[380px] overflow-hidden rounded-[30px] border-2 border-[#F0CDD7] bg-[#FFF7F2]"
       >
         <div className="bg-[#E5638A] px-6 py-10 text-center">
-          <div className="mx-auto grid h-20 w-20 place-items-center rounded-[24px] bg-[#FFF7F2] text-[30px] font-bold text-[#C9486F]">
-            FT
+          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[24px] bg-[#FFF7F2] p-2">
+            <img
+              src="/logo.png"
+              alt="Logo Fitri Olshop"
+              className="h-full w-full object-contain"
+            />
           </div>
           <h1 className="mt-4 text-[20px] font-bold text-white">
             Fitri Olshop Admin
