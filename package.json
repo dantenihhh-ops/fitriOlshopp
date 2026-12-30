@@ -12,10 +12,12 @@
     "db:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@prisma/adapter-mariadb": "^6.19.3",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "framer-motion": "^12.23.0",
     "lucide-react": "^0.540.0",
+    "mariadb": "^3.5.6",
     "next": "^15.5.0",
     "prisma": "^6.19.3",
     "react": "^19.1.0",
