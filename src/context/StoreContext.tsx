@@ -55,6 +55,7 @@ interface StoreContextValue {
   markProductSold: (id: string, soldPrice: number, note?: string) => void;
   addExpense: (title: string, amount: number, date?: string) => void;
   deleteExpense: (id: string) => void;
+  resetReports: () => Promise<boolean>;
   updateSettings: (next: Partial<StoreSettings>) => void;
   toggleTestimonial: (id: string) => void;
   addTestimonial: (label: string, imageUrl?: string) => void;
@@ -417,6 +418,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     })();
   };
 
+  const resetReports = async (): Promise<boolean> => {
+    const prevSales = sales;
+    const prevExpenses = expenses;
+    setSales([]);
+    setExpenses([]);
+
+    try {
+      const res = await fetch("/api/admin/reports/reset", {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        setSales(prevSales);
+        setExpenses(prevExpenses);
+        return false;
+      }
+      notifySync();
+      return true;
+    } catch {
+      setSales(prevSales);
+      setExpenses(prevExpenses);
+      return false;
+    }
+  };
+
   const updateSettings = (next: Partial<StoreSettings>) => {
     const snapshot = settings;
     setSettings((prev) => ({ ...prev, ...next }));
@@ -525,6 +550,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         markProductSold,
         addExpense,
         deleteExpense,
+        resetReports,
         updateSettings,
         toggleTestimonial,
         addTestimonial,
