@@ -27,12 +27,14 @@ const PERIOD_LABELS: { id: ReportPeriod; label: string }[] = [
   { id: "tahunan", label: "Tahunan" },
 ];
 
-const CATEGORY_COLORS: Record<ProductCategory, string> = {
-  Rajut: "#E5638A",
-  Jeans: "#2F1922",
-  "Kemeja & Kaos": "#C9486F",
-  Cardigan: "#F5C7D4",
-};
+const CATEGORY_PALETTE = [
+  "#E5638A",
+  "#2F1922",
+  "#C9486F",
+  "#F5C7D4",
+  "#9E3557",
+  "#73535F",
+];
 
 interface ChartPoint {
   label: string;
@@ -179,15 +181,26 @@ export default function AdminLaporanPage() {
       ...buckets.map((b) => Math.max(b.omzet, b.profit))
     );
 
-    // Category breakdown for donut chart
-    const catTotals = CATEGORIES.map((cat) => {
-      const catItems = periodSales.filter((s) => s.category === cat);
+    // Category breakdown for donut chart (supports custom categories)
+    const dynamicCats: string[] = [];
+    const seenCats = new Set<string>();
+    for (const c of [...CATEGORIES, ...periodSales.map((s) => s.category)]) {
+      const t = c.trim();
+      if (t && !seenCats.has(t.toLowerCase())) {
+        seenCats.add(t.toLowerCase());
+        dynamicCats.push(t);
+      }
+    }
+    const catTotals = dynamicCats.map((cat, idx) => {
+      const catItems = periodSales.filter(
+        (s) => s.category.toLowerCase() === cat.toLowerCase()
+      );
       const total = catItems.reduce((sum, s) => sum + s.soldPrice, 0);
       return {
         category: cat,
         count: catItems.length,
         total,
-        color: CATEGORY_COLORS[cat],
+        color: CATEGORY_PALETTE[idx % CATEGORY_PALETTE.length],
       };
     });
     const totalCatOmzet = catTotals.reduce((s, c) => s + c.total, 0);

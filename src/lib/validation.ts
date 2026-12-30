@@ -1,9 +1,6 @@
 import { z } from "zod";
-import { CATEGORIES } from "./types";
 
-export const categorySchema = z.enum(
-  CATEGORIES as [string, ...string[]]
-);
+export const categorySchema = z.string().trim().min(1).max(40);
 
 export const loginSchema = z.object({
   username: z.string().trim().min(1).max(120),

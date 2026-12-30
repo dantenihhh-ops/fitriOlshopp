@@ -1,18 +1,29 @@
-export type ProductCategory = "Rajut" | "Jeans" | "Kemeja & Kaos" | "Cardigan";
+export type ProductCategory = string;
 
-export const CATEGORIES: ProductCategory[] = [
+export const CATEGORIES: string[] = [
   "Rajut",
   "Jeans",
   "Kemeja & Kaos",
   "Cardigan",
 ];
 
-export const CATEGORY_PREFIX: Record<ProductCategory, string> = {
+export const CATEGORY_PREFIX: Record<string, string> = {
   Rajut: "FTR",
   Jeans: "FTJ",
   "Kemeja & Kaos": "FTK",
   Cardigan: "FTC",
 };
+
+export function getCategoryPrefix(category: string): string {
+  const trimmed = category.trim();
+  if (CATEGORY_PREFIX[trimmed]) return CATEGORY_PREFIX[trimmed];
+  const lower = trimmed.toLowerCase();
+  for (const [key, val] of Object.entries(CATEGORY_PREFIX)) {
+    if (key.toLowerCase() === lower) return val;
+  }
+  const match = trimmed.toUpperCase().match(/[A-Z]/);
+  return `FT${match ? match[0] : "P"}`;
+}
 
 export interface Product {
   id: string;

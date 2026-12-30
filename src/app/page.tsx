@@ -17,7 +17,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 import { CATEGORY_COVERS } from "@/lib/mock-data";
-import { ProductCategory } from "@/lib/types";
+import { CATEGORIES, ProductCategory } from "@/lib/types";
 import {
   buildGeneralWhatsAppUrl,
   buildProductWhatsAppUrl,
@@ -55,12 +55,28 @@ export default function HomePage() {
     setOrigin(window.location.origin);
   }, []);
 
+  const filterCategories = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const c of [...CATEGORIES, ...products.map((p) => p.category)]) {
+      const t = c.trim();
+      if (t && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        list.push(t);
+      }
+    }
+    return list;
+  }, [products]);
+
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
     const qNum = q.replace(/^0+/, "");
 
     const list = products.filter((p) => {
-      if (activeCategory !== "Semua" && p.category !== activeCategory) {
+      if (
+        activeCategory !== "Semua" &&
+        p.category.toLowerCase() !== activeCategory.toLowerCase()
+      ) {
         return false;
       }
       if (!q) return true;
@@ -434,26 +450,24 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Filter Chips */}
+          {/* Filter Chips (Dynamic — includes custom categories added by admin) */}
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {(["Semua", "Rajut", "Jeans", "Kemeja & Kaos", "Cardigan"] as const).map(
-              (cat) => {
-                const active = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`h-[38px] cursor-pointer rounded-full px-5 text-[13px] font-bold transition-colors ${
-                      active
-                        ? "bg-[#E5638A] text-white"
-                        : "border border-[#F0CDD7] bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              }
-            )}
+            {["Semua", ...filterCategories].map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`h-[38px] cursor-pointer rounded-full px-5 text-[13px] font-bold transition-colors ${
+                    active
+                      ? "bg-[#E5638A] text-white"
+                      : "border border-[#F0CDD7] bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
 
           {/* Product Grid (No Product Code shown to customers!) */}

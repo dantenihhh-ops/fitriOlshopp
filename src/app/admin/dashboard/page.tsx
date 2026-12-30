@@ -69,6 +69,19 @@ export default function AdminDashboardPage() {
     );
   }, [products, search]);
 
+  const dynamicCategories = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const c of [...CATEGORIES, ...products.map((p) => p.category)]) {
+      const t = c.trim();
+      if (t && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        list.push(t);
+      }
+    }
+    return list;
+  }, [products]);
+
   return (
     <AdminShell>
       {/* Header */}
@@ -97,7 +110,20 @@ export default function AdminDashboardPage() {
       <div className="mt-6 flex flex-wrap gap-2">
         {PERIOD_LABELS.map((tab) => {
           const active = period === tab.id;
-          return (
+          const dynamicCategories = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const c of [...CATEGORIES, ...products.map((p) => p.category)]) {
+      const t = c.trim();
+      if (t && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        list.push(t);
+      }
+    }
+    return list;
+  }, [products]);
+
+  return (
             <button
               key={tab.id}
               onClick={() => setPeriod(tab.id)}
@@ -171,10 +197,25 @@ export default function AdminDashboardPage() {
 
       {/* Structured Area Kategori */}
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {CATEGORIES.map((category) => {
-          const items = filteredProducts.filter((p) => p.category === category);
+        {dynamicCategories.map((category) => {
+          const items = filteredProducts.filter(
+            (p) => p.category.toLowerCase() === category.toLowerCase()
+          );
           if (items.length === 0) return null;
-          return (
+          const dynamicCategories = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const c of [...CATEGORIES, ...products.map((p) => p.category)]) {
+      const t = c.trim();
+      if (t && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        list.push(t);
+      }
+    }
+    return list;
+  }, [products]);
+
+  return (
             <section
               key={category}
               className="rounded-[22px] border border-[#F0CDD7] bg-white p-5"

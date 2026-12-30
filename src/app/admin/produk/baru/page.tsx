@@ -56,8 +56,21 @@ function ProductFormInner() {
 
   const lockedCode = useMemo(() => {
     if (editingProduct) return editingProduct.code;
-    return generateNextProductCode(category, products);
+    return generateNextProductCode(category || "Produk", products);
   }, [editingProduct, category, products]);
+
+  const categorySuggestions = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const c of [...CATEGORIES, ...products.map((p) => p.category)]) {
+      const t = c.trim();
+      if (t && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        list.push(t);
+      }
+    }
+    return list;
+  }, [products]);
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -80,6 +93,10 @@ function ProductFormInner() {
     const numPrice = Number(price);
     const numCost = Number(costPrice);
 
+    if (!category.trim()) {
+      setError("Jenis produk wajib diisi.");
+      return;
+    }
     if (!numPrice || numPrice <= 0) {
       setError("Harga jual wajib diisi.");
       return;
@@ -205,21 +222,44 @@ function ProductFormInner() {
           </div>
 
           <div>
-            <label className="block text-[12px] font-bold text-[#2F1922]">
+            <label
+              htmlFor="product-category-input"
+              className="block text-[12px] font-bold text-[#2F1922]"
+            >
               Jenis Produk
             </label>
-            <select
+            <input
+              id="product-category-input"
+              type="text"
+              list="category-suggestions"
               value={category}
               disabled={Boolean(editingProduct)}
-              onChange={(e) => setCategory(e.target.value as ProductCategory)}
-              className="mt-1.5 h-[44px] w-full rounded-[12px] border border-[#F0CDD7] bg-[#FFF7F2] px-4 text-[13px] font-bold text-[#2F1922] disabled:opacity-50 focus:border-[#E5638A] focus:outline-none"
-            >
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
+              onChange={(e) => setCategory(e.target.value)}
+              placeholder="Pilih atau ketik jenis baru (mis. Dress, Outer, Rok)"
+              className="mt-1.5 h-[44px] w-full rounded-[12px] border border-[#F0CDD7] bg-[#FFF7F2] px-4 text-[13px] font-bold text-[#2F1922] placeholder:font-normal placeholder:text-[#73535F]/70 disabled:opacity-50 focus:border-[#E5638A] focus:outline-none"
+            />
+            <datalist id="category-suggestions">
+              {categorySuggestions.map((c) => (
+                <option key={c} value={c} />
               ))}
-            </select>
+            </datalist>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {categorySuggestions.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  disabled={Boolean(editingProduct)}
+                  onClick={() => setCategory(c)}
+                  className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-bold transition-colors disabled:opacity-50 ${
+                    category.toLowerCase() === c.toLowerCase()
+                      ? "bg-[#E5638A] text-white"
+                      : "bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

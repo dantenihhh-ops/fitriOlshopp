@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { SoldModal } from "@/components/admin/SoldModal";
 import { useStore } from "@/context/StoreContext";
-import { Product, ProductCategory } from "@/lib/types";
+import { CATEGORIES, Product, ProductCategory } from "@/lib/types";
 import { formatCompactRupiah } from "@/lib/utils";
 
 export default function AdminProdukPage() {
@@ -15,11 +15,29 @@ export default function AdminProdukPage() {
   const [filter, setFilter] = useState<"Semua" | ProductCategory>("Semua");
   const [soldTarget, setSoldTarget] = useState<Product | null>(null);
 
+  const filterCategories = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const c of [...CATEGORIES, ...products.map((p) => p.category)]) {
+      const t = c.trim();
+      if (t && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        list.push(t);
+      }
+    }
+    return list;
+  }, [products]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const qNum = q.replace(/^0+/, "");
     return products.filter((p) => {
-      if (filter !== "Semua" && p.category !== filter) return false;
+      if (
+        filter !== "Semua" &&
+        p.category.toLowerCase() !== filter.toLowerCase()
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         p.etalaseNumber.toLowerCase() === q ||
@@ -66,24 +84,22 @@ export default function AdminProdukPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {(["Semua", "Rajut", "Jeans", "Kemeja & Kaos", "Cardigan"] as const).map(
-            (cat) => {
-              const active = filter === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setFilter(cat)}
-                  className={`h-[34px] cursor-pointer rounded-full px-4 text-[12px] font-bold transition-colors ${
-                    active
-                      ? "bg-[#E5638A] text-white"
-                      : "bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            }
-          )}
+          {["Semua", ...filterCategories].map((cat) => {
+            const active = filter === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`h-[34px] cursor-pointer rounded-full px-4 text-[12px] font-bold transition-colors ${
+                  active
+                    ? "bg-[#E5638A] text-white"
+                    : "bg-[#FADDE5] text-[#2F1922] hover:bg-[#F5C7D4]"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 

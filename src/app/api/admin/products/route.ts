@@ -2,13 +2,13 @@ import { NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth";
 import { parsePhotos, serializePhotos } from "@/lib/photos";
 import { prisma } from "@/lib/prisma";
-import { CATEGORY_PREFIX, ProductCategory } from "@/lib/types";
+import { getCategoryPrefix } from "@/lib/types";
 import { createProductSchema } from "@/lib/validation";
 
-async function generateLockedCode(category: ProductCategory): Promise<string> {
-  const prefix = CATEGORY_PREFIX[category];
+async function generateLockedCode(category: string): Promise<string> {
+  const prefix = getCategoryPrefix(category);
   const existing = await prisma.product.findMany({
-    where: { category },
+    where: { code: { startsWith: `${prefix}-` } },
     select: { code: true },
   });
 
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const category = parsed.data.category as ProductCategory;
+    const category = parsed.data.category.trim();
     // Server always generates and locks the product code (ignores any client-sent code).
     const code = await generateLockedCode(category);
 

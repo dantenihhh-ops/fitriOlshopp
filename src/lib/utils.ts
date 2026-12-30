@@ -1,4 +1,4 @@
-import { CATEGORY_PREFIX, Product, ProductCategory } from "./types";
+import { getCategoryPrefix, Product } from "./types";
 
 export function formatRupiah(value: number): string {
   return `Rp ${Math.round(value).toLocaleString("id-ID")}`;
@@ -20,14 +20,14 @@ export function formatCompactRupiah(value: number): string {
  * by reusing the lowest unused positive integer in that category.
  */
 export function generateNextProductCode(
-  category: ProductCategory,
+  category: string,
   existingProducts: Product[]
 ): string {
-  const prefix = CATEGORY_PREFIX[category];
+  const prefix = getCategoryPrefix(category);
   const usedNumbers = new Set<number>();
 
   for (const p of existingProducts) {
-    if (p.category === category && p.code.startsWith(`${prefix}-`)) {
+    if (p.code.startsWith(`${prefix}-`)) {
       const num = parseInt(p.code.slice(prefix.length + 1), 10);
       if (!Number.isNaN(num) && num > 0) {
         usedNumbers.add(num);
