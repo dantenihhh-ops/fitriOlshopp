@@ -15,7 +15,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [];
 export const INITIAL_SETTINGS: StoreSettings = {
   whatsapp: "081234567890",
   address: "Area Sekitaran Daerah Wono",
-  mapsUrl: "https://maps.google.com/?q=Wono",
+  mapsUrl: "https://maps.app.goo.gl/2z794w9DjtBPDcYW7",
   aboutText:
     "Fitri Olshop menyediakan kemeja, kaos, rajut, cardigan, dan celana jeans siap pakai. Setiap barang hanya tersedia satu pcs, bisa dinegosiasikan langsung bersama admin melalui WhatsApp atau dilihat langsung di lokasi.",
   jastipText:

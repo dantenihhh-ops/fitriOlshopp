@@ -68,8 +68,8 @@ async function main() {
 
     await conn.query(
       `INSERT INTO StoreSettings (id, whatsapp, address, mapsUrl, aboutText, jastipText, showTestimonials, rating, updatedAt)
-       VALUES ('default', ?, 'Area Sekitaran Daerah Wono', 'https://maps.google.com/?q=Wono', ?, ?, 1, '5.0 / 5.0', NOW(3))
-       ON DUPLICATE KEY UPDATE id = id`,
+       VALUES ('default', ?, 'Area Sekitaran Daerah Wono', 'https://maps.app.goo.gl/2z794w9DjtBPDcYW7', ?, ?, 1, '5.0 / 5.0', NOW(3))
+       ON DUPLICATE KEY UPDATE mapsUrl = VALUES(mapsUrl)`,
       [whatsapp, aboutText, jastipText]
     );
 

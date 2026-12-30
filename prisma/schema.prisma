@@ -74,7 +74,7 @@ model StoreSettings {
   id               String   @id @default("default")
   whatsapp         String   @default("081234567890")
   address          String   @default("Area Sekitaran Daerah Wono")
-  mapsUrl          String   @default("https://maps.google.com/?q=Wono") @db.Text
+  mapsUrl          String   @default("https://maps.app.goo.gl/2z794w9DjtBPDcYW7") @db.Text
   aboutText        String   @db.Text
   jastipText       String   @db.Text
   showTestimonials Boolean  @default(true)

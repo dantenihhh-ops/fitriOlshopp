@@ -277,11 +277,13 @@ export default function HomePage() {
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={() => scrollToCatalog("Rajut")}
-              className="relative col-span-7 flex h-[216px] cursor-pointer items-center justify-center rounded-[20px] border-2 border-white bg-[#FFF7F2] p-3 text-center sm:h-[280px] sm:rounded-[26px] md:h-[360px]"
+              className="relative col-span-7 flex h-[216px] cursor-pointer items-center justify-center overflow-hidden rounded-[20px] border-2 border-white bg-[#FFF7F2] sm:h-[280px] sm:rounded-[26px] md:h-[360px]"
             >
-              <span className="font-editorial text-[15px] italic text-[#73535F] sm:text-[18px]">
-                Koleksi Rajut
-              </span>
+              <img
+                src="/koleksi/rajut.webp"
+                alt="Koleksi Rajut Fitri Olshop"
+                className="h-full w-full object-cover"
+              />
               <span className="absolute bottom-3 left-3 rounded-full bg-[#E5638A] px-3 py-1 text-[11px] font-bold text-white sm:bottom-4 sm:left-4 sm:px-4 sm:py-1.5 sm:text-[12px]">
                 Rajut
               </span>
@@ -292,11 +294,13 @@ export default function HomePage() {
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 onClick={() => scrollToCatalog("Jeans")}
-                className="relative flex h-[102px] cursor-pointer items-center justify-center rounded-[18px] bg-[#F5C7D4] sm:h-[132px] sm:rounded-[24px] md:h-[172px]"
+                className="relative flex h-[102px] cursor-pointer items-center justify-center overflow-hidden rounded-[18px] bg-[#F5C7D4] sm:h-[132px] sm:rounded-[24px] md:h-[172px]"
               >
-                <span className="px-2 font-editorial text-[13px] italic text-[#2F1922] sm:text-[16px]">
-                  Denim &amp; Jeans
-                </span>
+                <img
+                  src="/koleksi/jeans.webp"
+                  alt="Koleksi Celana Jeans Fitri Olshop"
+                  className="h-full w-full object-cover"
+                />
                 <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#2F1922] sm:bottom-3 sm:left-3 sm:px-3.5 sm:py-1 sm:text-[11px]">
                   Jeans
                 </span>
@@ -306,11 +310,13 @@ export default function HomePage() {
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 onClick={() => scrollToCatalog("Kemeja & Kaos")}
-                className="relative flex h-[102px] cursor-pointer items-center justify-center rounded-[18px] border-2 border-[#F0CDD7] bg-white sm:h-[132px] sm:rounded-[24px] md:h-[172px]"
+                className="relative flex h-[102px] cursor-pointer items-center justify-center overflow-hidden rounded-[18px] border-2 border-[#F0CDD7] bg-white sm:h-[132px] sm:rounded-[24px] md:h-[172px]"
               >
-                <span className="px-2 font-editorial text-[13px] italic text-[#73535F] sm:text-[16px]">
-                  Kemeja &amp; Kaos
-                </span>
+                <img
+                  src="/koleksi/kemeja.webp"
+                  alt="Koleksi Kemeja & Kaos Fitri Olshop"
+                  className="h-full w-full object-cover"
+                />
                 <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#FADDE5] px-2.5 py-0.5 text-[10px] font-bold text-[#C9486F] sm:bottom-3 sm:left-3 sm:px-3.5 sm:py-1 sm:text-[11px]">
                   Kemeja
                 </span>
