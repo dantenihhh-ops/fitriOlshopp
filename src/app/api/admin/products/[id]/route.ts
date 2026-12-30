@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth";
+import { parsePhotos, serializePhotos } from "@/lib/photos";
 import { prisma } from "@/lib/prisma";
 import { updateProductSchema } from "@/lib/validation";
 
@@ -49,12 +50,16 @@ export async function PATCH(
           ? { description: parsed.data.description || null }
           : {}),
         ...(parsed.data.photos !== undefined
-          ? { photos: parsed.data.photos }
+          ? { photos: serializePhotos(parsed.data.photos) }
           : {}),
       },
     });
     return NextResponse.json({
-      product: { ...updated, createdAt: updated.createdAt.toISOString() },
+      product: {
+        ...updated,
+        photos: parsePhotos(updated.photos),
+        createdAt: updated.createdAt.toISOString(),
+      },
     });
   } catch {
     return NextResponse.json(

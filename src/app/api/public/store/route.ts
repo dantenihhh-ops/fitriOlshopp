@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { INITIAL_SETTINGS } from "@/lib/mock-data";
+import { parsePhotos } from "@/lib/photos";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
@@ -33,6 +34,7 @@ export async function GET() {
     return NextResponse.json({
       products: products.map((p) => ({
         ...p,
+        photos: parsePhotos(p.photos),
         code: "",
         costPrice: 0,
         createdAt: p.createdAt.toISOString(),

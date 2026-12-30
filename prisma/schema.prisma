@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -26,8 +26,8 @@ model Product {
   weightRange   String?
   heightRange   String?
   brand         String?
-  description   String?
-  photos        String[]
+  description   String?  @db.Text
+  photos        String   @db.LongText
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -45,7 +45,7 @@ model SaleRecord {
   soldPrice     Int
   costPrice     Int
   profit        Int
-  note          String?
+  note          String?  @db.Text
   soldAt        DateTime @default(now())
 
   @@index([soldAt])
@@ -64,7 +64,7 @@ model ExpenseRecord {
 model Testimonial {
   id        String   @id @default(cuid())
   label     String
-  imageUrl  String?
+  imageUrl  String?  @db.LongText
   visible   Boolean  @default(true)
   createdAt DateTime @default(now())
 }
@@ -73,9 +73,9 @@ model StoreSettings {
   id               String   @id @default("default")
   whatsapp         String   @default("081234567890")
   address          String   @default("Area Sekitaran Daerah Wono")
-  mapsUrl          String   @default("https://maps.google.com/?q=Wono")
-  aboutText        String   @default("Fitri Olshop menyediakan kemeja, kaos, rajut, cardigan, dan celana jeans siap pakai. Setiap barang hanya tersedia satu pcs, bisa dinegosiasikan langsung bersama admin melalui WhatsApp atau dilihat langsung di lokasi.")
-  jastipText       String   @default("Titipkan baju preloved kamu di Fitri Olshop dan kami bantu pasarkan hingga terjual.")
+  mapsUrl          String   @default("https://maps.google.com/?q=Wono") @db.Text
+  aboutText        String   @db.Text
+  jastipText       String   @db.Text
   showTestimonials Boolean  @default(true)
   rating           String   @default("5.0 / 5.0")
   updatedAt        DateTime @updatedAt

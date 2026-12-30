@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth";
+import { parsePhotos, serializePhotos } from "@/lib/photos";
 import { prisma } from "@/lib/prisma";
 import { CATEGORY_PREFIX, ProductCategory } from "@/lib/types";
 import { createProductSchema } from "@/lib/validation";
@@ -34,6 +35,7 @@ export async function GET() {
   return NextResponse.json({
     products: products.map((p) => ({
       ...p,
+      photos: parsePhotos(p.photos),
       createdAt: p.createdAt.toISOString(),
     })),
   });
@@ -70,12 +72,18 @@ export async function POST(req: Request) {
         heightRange: parsed.data.heightRange || null,
         brand: parsed.data.brand || null,
         description: parsed.data.description || null,
-        photos: parsed.data.photos,
+        photos: serializePhotos(parsed.data.photos),
       },
     });
 
     return NextResponse.json(
-      { product: { ...created, createdAt: created.createdAt.toISOString() } },
+      {
+        product: {
+          ...created,
+          photos: parsePhotos(created.photos),
+          createdAt: created.createdAt.toISOString(),
+        },
+      },
       { status: 201 }
     );
   } catch (err) {
