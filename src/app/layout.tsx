@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${jakarta.variable} ${fraunces.variable}`}>
       <body className="min-h-screen bg-[#FFF7F2] font-sans text-[#2F1922]">
+        <ServiceWorkerRegister />
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
