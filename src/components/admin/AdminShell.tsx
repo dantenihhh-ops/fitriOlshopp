@@ -23,13 +23,21 @@ const NAV_ITEMS = [
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { isAdminLoggedIn, logoutAdmin } = useStore();
+  const { isAdminLoggedIn, authChecked, logoutAdmin } = useStore();
 
   useEffect(() => {
-    if (!isAdminLoggedIn) {
+    if (authChecked && !isAdminLoggedIn) {
       router.replace("/admin");
     }
-  }, [isAdminLoggedIn, router]);
+  }, [authChecked, isAdminLoggedIn, router]);
+
+  if (!authChecked) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FFF7F2] text-[14px] font-bold text-[#C9486F]">
+        Memuat panel admin...
+      </div>
+    );
+  }
 
   if (!isAdminLoggedIn) {
     return null;

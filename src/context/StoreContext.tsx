@@ -38,6 +38,7 @@ interface StoreContextValue {
   testimonials: Testimonial[];
   settings: StoreSettings;
   isAdminLoggedIn: boolean;
+  authChecked: boolean;
   loginAdmin: (username: string, password: string) => Promise<boolean>;
   logoutAdmin: () => Promise<void>;
   addProduct: (input: NewProductInput) => void;
@@ -62,6 +63,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     useState<Testimonial[]>(INITIAL_TESTIMONIALS);
   const [settings, setSettings] = useState<StoreSettings>(INITIAL_SETTINGS);
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
   const loadPublicData = useCallback(async () => {
     try {
@@ -112,15 +114,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void (async () => {
-      await loadPublicData();
       try {
+        await loadPublicData();
         const authRes = await fetch("/api/auth/me", { cache: "no-store" });
         if (authRes.ok) {
           setIsAdminLoggedIn(true);
           await loadAdminData();
+        } else {
+          setIsAdminLoggedIn(false);
         }
       } catch {
         setIsAdminLoggedIn(false);
+      } finally {
+        setAuthChecked(true);
       }
     })();
   }, [loadPublicData, loadAdminData]);
@@ -137,6 +143,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       });
       if (!res.ok) return false;
       setIsAdminLoggedIn(true);
+      setAuthChecked(true);
       await loadAdminData();
       return true;
     } catch {
@@ -308,6 +315,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         testimonials,
         settings,
         isAdminLoggedIn,
+        authChecked,
         loginAdmin,
         logoutAdmin,
         addProduct,
