@@ -228,7 +228,7 @@ export default function HomePage() {
         )}
       </header>
 
-      <main className="w-full px-4 sm:px-6 md:px-10 xl:px-14">
+      <main className="w-full px-4 pb-16 sm:px-6 md:px-10 md:pb-20 xl:px-14">
         {/* 2. Hero Banner (Warm, Soft, Editorial Pink & Cream) */}
         <motion.section
           initial={{ opacity: 0, y: 12 }}
@@ -535,7 +535,7 @@ export default function HomePage() {
           id="jastip"
           className="mt-16 grid scroll-mt-[104px] grid-cols-1 gap-6 md:grid-cols-2"
         >
-          <div className="rounded-[28px] bg-[#E5638A] p-8 md:p-11">
+          <div className="flex h-full flex-col items-start rounded-[28px] bg-[#E5638A] p-8 md:p-11">
             <p className="text-[11px] font-extrabold tracking-[0.14em] text-[#FADDE5]">
               JASA TITIP PRELOVED
             </p>
@@ -550,18 +550,20 @@ export default function HomePage() {
             <p className="mt-3 max-w-[440px] text-[15px] leading-[1.6] text-[#FFF7F2]">
               {settings.jastipText}
             </p>
-            <a
-              href={jastipWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex h-[44px] items-center gap-2 rounded-full bg-[#FFF7F2] px-7 text-[13px] font-bold text-[#C9486F] transition-colors hover:bg-white"
-            >
-              <span>Hubungi Admin</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            <div className="mt-auto pt-7">
+              <a
+                href={jastipWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-[44px] items-center gap-2 rounded-full bg-[#FFF7F2] px-7 text-[13px] font-bold text-[#C9486F] transition-colors hover:bg-white"
+              >
+                <span>Hubungi Admin</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
-          <div className="rounded-[28px] border border-[#F0CDD7] bg-[#FADDE5] p-8 md:p-11">
+          <div className="flex h-full flex-col items-start rounded-[28px] border border-[#F0CDD7] bg-[#FADDE5] p-8 md:p-11">
             <p className="text-[11px] font-extrabold tracking-[0.14em] text-[#C9486F]">
               TENTANG &amp; LOKASI
             </p>
@@ -574,21 +576,23 @@ export default function HomePage() {
             <p className="mt-3 max-w-[480px] text-[15px] leading-[1.6] text-[#73535F]">
               {settings.aboutText}
             </p>
-            <a
-              href={settings.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex h-[44px] items-center gap-2 rounded-full bg-white px-7 text-[13px] font-bold text-[#C9486F] transition-colors hover:bg-[#FFF7F2]"
-            >
-              <MapPin className="h-4 w-4" />
-              <span>Buka Google Maps</span>
-            </a>
+            <div className="mt-auto pt-7">
+              <a
+                href={settings.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-[44px] items-center gap-2 rounded-full bg-white px-7 text-[13px] font-bold text-[#C9486F] transition-colors hover:bg-[#FFF7F2]"
+              >
+                <MapPin className="h-4 w-4" />
+                <span>Buka Google Maps</span>
+              </a>
+            </div>
           </div>
         </section>
 
         {/* 7. Testimoni & Rating */}
-        {settings.showTestimonials && visibleTestimonials.length > 0 && (
-          <section id="testimoni" className="mt-16 scroll-mt-[104px] pb-20">
+        {settings.showTestimonials && (
+          <section id="testimoni" className="mt-16 scroll-mt-[104px]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[28px] font-extrabold text-[#2F1922]">
                 Testimoni{" "}
@@ -601,26 +605,35 @@ export default function HomePage() {
                 <span>Rating {settings.rating}</span>
               </span>
             </div>
-            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
-              {visibleTestimonials.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex h-[176px] items-center justify-center overflow-hidden rounded-[22px] border border-[#F0CDD7] bg-white"
-                >
-                  {item.imageUrl ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.label}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="font-editorial text-[16px] italic text-[#73535F]">
-                      {item.label}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
+
+            {visibleTestimonials.length === 0 ? (
+              <div className="mt-6 rounded-[22px] border border-[#F0CDD7] bg-white px-6 py-12 text-center">
+                <p className="text-[14px] font-bold text-[#73535F]">
+                  Belum ada testimoni yang ditampilkan.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+                {visibleTestimonials.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex h-[176px] items-center justify-center overflow-hidden rounded-[22px] border border-[#F0CDD7] bg-white"
+                  >
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.label}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="font-editorial text-[16px] italic text-[#73535F]">
+                        {item.label}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         )}
       </main>
