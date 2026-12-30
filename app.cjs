@@ -1,3 +1,5 @@
+process.env.UV_THREADPOOL_SIZE = "1";
+
 const fs = require("fs");
 const path = require("path");
 const { createServer } = require("http");

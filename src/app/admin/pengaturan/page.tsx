@@ -5,6 +5,7 @@ import { Check, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useStore } from "@/context/StoreContext";
+import { compressImageToWebP } from "@/lib/compress-image";
 
 export default function AdminPengaturanPage() {
   const router = useRouter();
@@ -31,17 +32,16 @@ export default function AdminPengaturanPage() {
     setTimeout(() => setSaved(false), 1800);
   };
 
-  const handleUploadTesti = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUploadTesti = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        addTestimonial(`Chat Testimoni ${testimonials.length + 1}`, reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
     e.target.value = "";
+    if (!file) return;
+    try {
+      const compressed = await compressImageToWebP(file, 960, 0.82);
+      addTestimonial(`Chat Testimoni ${testimonials.length + 1}`, compressed);
+    } catch {
+      // Ignore invalid image
+    }
   };
 
   const handleLogout = async () => {

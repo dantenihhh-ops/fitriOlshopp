@@ -7,6 +7,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useStore } from "@/context/StoreContext";
 import { CATEGORIES, ProductCategory } from "@/lib/types";
+import { compressImageToWebP } from "@/lib/compress-image";
 import {
   generateNextProductCode,
   suggestNextEtalaseNumber,
@@ -58,21 +59,19 @@ function ProductFormInner() {
     return generateNextProductCode(category, products);
   }, [editingProduct, category, products]);
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     const remaining = 4 - photos.length;
-    files.slice(0, remaining).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          setPhotos((prev) =>
-            prev.length < 4 ? [...prev, reader.result as string] : prev
-          );
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    const selected = files.slice(0, remaining);
     e.target.value = "";
+
+    const compressed = await Promise.all(
+      selected.map((file) => compressImageToWebP(file).catch(() => null))
+    );
+    const valid = compressed.filter((s): s is string => typeof s === "string");
+    if (valid.length > 0) {
+      setPhotos((prev) => [...prev, ...valid].slice(0, 4));
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
